@@ -185,3 +185,55 @@ function maildisguise_preprocess_page() {
   );
   backdrop_add_js($settings, 'setting');
 }
+
+/**
+ * Implements hook_field_formatter_info()
+ */
+function maildisguise_field_formatter_info() {
+  return array(
+    'maildisguise_link' => array(
+      'label' => t('Email link (obfuscated)'),
+      'field types' => array('email'),
+    ),
+    'maildisguise_plain' => array(
+      'label' => t('Email plain text (obfuscated)'),
+      'field types' => array('email'),
+    ),
+  );
+}
+
+/**
+ * Implements hook_field_formatter_view()
+ */
+function maildisguise_field_formatter_view($object_type, $object, $field, $instance, $langcode, $items, $display) {
+  $element = array();
+  $css_class = config_get('maildisguise.settings', 'css_class');
+  $image = '<span class="' . $css_class . '-image"></span>';
+  switch ($display['type']) {
+    case 'maildisguise_link':
+      $attributes = array(
+        'class' => $css_class,
+        'href' => '',
+      );
+      foreach ($items as $delta => $item) {
+        $mail = check_plain($item['email']);
+        $href = '#' . str_replace('@', '/at/', $mail);
+        $attributes['data-href'] = str_rot13($href);
+        $text = '<span class="' . $css_class . '-inner">' . str_replace('@', $image, $mail) . '</span>';
+        $output = '<a' . backdrop_attributes($attributes) . '>' . $text . '</a>';
+        $element[$delta] = array('#markup' => $output);
+      }
+      break;
+
+    case 'maildisguise_plain':
+      foreach ($items as $delta => $item) {
+        $mail = check_plain($item['email']);
+        $wrapped = '<span class="' . $css_class . '-inner">' . $mail . '</span>';
+        $markup = str_replace('@', $image, $wrapped);
+        $element[$delta] = array('#markup' => $markup);
+      }
+      break;
+
+  }
+  return $element;
+}
