@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @file
  * Tests for the Mail Disguise filter.
@@ -8,12 +7,22 @@
 /**
  * Unit tests.
  */
-class MailDisguiseUnitTestCase extends BackdropUnitTestCase {
+class MailDisguiseUnitTestCase extends BackdropWebTestCase {
+
+  protected $profile = 'testing';
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp() {
+    parent::setUp(array('maildisguise'));
+    return TRUE;
+  }
 
   /**
    * Test that email addresses are disguised.
    */
-  function testMailDisguiseFilter() {
+  public function testMailDisguiseFilter() {
     // Set up dummy filter object.
     $filter = new stdClass();
     $filter->callback = '_maildisguise_process';
