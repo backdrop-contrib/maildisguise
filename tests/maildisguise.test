@@ -7,7 +7,17 @@
 /**
  * Unit tests.
  */
-class MailDisguiseUnitTestCase extends BackdropUnitTestCase {
+class MailDisguiseUnitTestCase extends BackdropWebTestCase {
+
+  protected $profile = 'testing';
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp() {
+    parent::setUp(array('maildisguise'));
+    return TRUE;
+  }
 
   /**
    * Test that email addresses are disguised.
