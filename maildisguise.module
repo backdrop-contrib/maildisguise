@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @file
  * Mail disguise main module code.
@@ -157,7 +156,9 @@ function _maildisguise_process($text, $filter, $format) {
         continue;
       }
       $wrapped = '<span class="' . $css_class . '-inner">' . $matches[0] . '</span>';
-      $chunks[$index] = str_replace(array($matches[0], '@'), array($wrapped, $image), $chunk);
+      $search = array($matches[0], '@');
+      $replace = array($wrapped, $image);
+      $chunks[$index] = str_replace($search, $replace, $chunk);
     }
   }
   $text = implode(' ', $chunks);
@@ -187,7 +188,7 @@ function maildisguise_preprocess_page() {
 }
 
 /**
- * Implements hook_field_formatter_info()
+ * Implements hook_field_formatter_info().
  */
 function maildisguise_field_formatter_info() {
   return array(
@@ -203,7 +204,7 @@ function maildisguise_field_formatter_info() {
 }
 
 /**
- * Implements hook_field_formatter_view()
+ * Implements hook_field_formatter_view().
  */
 function maildisguise_field_formatter_view($object_type, $object, $field, $instance, $langcode, $items, $display) {
   $element = array();
